@@ -35,6 +35,21 @@ npm install
 npm start
 ```
 
+### 백그라운드 실행
+
+터미널을 닫아도 돌고 로그인할 때 자동으로 뜨게 하려면 LaunchAgent로 등록합니다.
+
+```bash
+scripts/tokenmon.sh start      # 설치하고 실행 (이미 돌고 있으면 그대로)
+scripts/tokenmon.sh restart    # 코드를 고친 뒤 재실행
+scripts/tokenmon.sh stop       # 끄기 (다음 로그인 때는 다시 뜸)
+scripts/tokenmon.sh status     # 실행 상태와 마지막 사용량 조회 시각
+scripts/tokenmon.sh logs       # 로그 보기 (~/Library/Logs/tokenmon/)
+scripts/tokenmon.sh uninstall  # LaunchAgent 제거
+```
+
+pm2 같은 데몬 아래에서 띄우면 Keychain 접근이 막혀 Claude 사용량을 못 읽고 트레이에 ⚠️만 나올 수 있습니다. 백그라운드로 돌릴 때는 이 스크립트를 쓰세요.
+
 ## 동작 방식
 
 - 5분마다 주간 한도 소진율을 조회해 트레이에 `Lv.` 표시
